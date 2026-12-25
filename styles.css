@@ -1305,11 +1305,102 @@ section[id]:not(#hero) { scroll-margin-top: 110px; }
   background: var(--gold);
   padding: 18px 50px;
   transition: background 0.3s, transform 0.2s;
+  border: 0;
+  cursor: pointer;
+  appearance: none;
 }
 .btn-primary:hover {
   background: var(--gold-light);
   transform: translateY(-2px);
 }
+.btn-primary:focus-visible,
+.invite-modal-close:focus-visible,
+.invite-form input:focus-visible,
+.invite-form select:focus-visible,
+.invite-form textarea:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+}
+#invite-modal {
+  position: fixed;
+  inset: 50% auto auto 50%;
+  width: min(720px, calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100vh - 32px);
+  margin: 0;
+  padding: 28px;
+  border: 1px solid var(--border);
+  background: var(--deep-green);
+  color: white;
+  transform: translate(-50%, -50%);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+#invite-modal[open] { display: block; }
+#invite-modal::backdrop {
+  background: rgba(8, 16, 14, 0.82);
+  backdrop-filter: blur(6px);
+}
+.invite-modal-close {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin: -12px -12px -28px auto;
+  border: 1px solid var(--border);
+  background: var(--deep-green);
+  color: var(--gold-light);
+  font: 300 30px/1 var(--font-body);
+  cursor: pointer;
+}
+.invite-modal-close:hover { background: var(--mid-green); }
+.invite-modal-content { padding: 10px 0; }
+.invite-modal-content .section-title {
+  margin-bottom: 12px;
+  font-size: clamp(32px, 5vw, 48px);
+}
+.invite-intro {
+  margin-bottom: 24px;
+  color: rgba(245,240,232,0.72);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.invite-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.invite-form label { display: grid; gap: 8px; }
+.invite-form label span {
+  color: var(--gold-light);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.invite-form input,
+.invite-form select,
+.invite-form textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid rgba(232, 201, 122, 0.35);
+  border-radius: 0;
+  padding: 12px;
+  background: rgba(255,255,255,0.06);
+  color: white;
+  font: 14px var(--font-body);
+}
+.invite-form select option { color: var(--charcoal); }
+.invite-form textarea { resize: vertical; }
+.invite-form-wide { grid-column: 1 / -1; }
+.invite-note {
+  color: rgba(245,240,232,0.6);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.invite-submit { justify-self: start; }
 .btn-outline {
   display: inline-block;
   font-family: var(--font-body);
@@ -1483,4 +1574,8 @@ footer {
   .guests-carousel-button { width: 34px; height: 34px; font-size: 18px; }
   .guest-card { flex-basis: 78%; }
   #lang-bar { padding: 8px 24px; gap: 10px; }
+  #invite-modal { padding: 20px; }
+  .invite-form { grid-template-columns: 1fr; gap: 14px; }
+  .invite-form-wide { grid-column: auto; }
+  .invite-submit { width: 100%; padding: 16px 20px; }
 }

@@ -44,6 +44,67 @@ if (abayModal instanceof HTMLDialogElement) {
   });
 }
 
+const inviteModal = document.getElementById('invite-modal');
+const inviteRequestButton = document.getElementById('invite-request-open');
+const inviteRequestForm = document.getElementById('invite-request-form');
+
+if (inviteModal instanceof HTMLDialogElement && inviteRequestButton && inviteRequestForm instanceof HTMLFormElement) {
+  const closeInviteModal = () => inviteModal.close();
+
+  inviteRequestButton.addEventListener('click', () => {
+    inviteModal.showModal();
+    document.documentElement.classList.add('modal-open');
+    document.body.classList.add('modal-open');
+  });
+
+  inviteModal.querySelector('.invite-modal-close')?.addEventListener('click', closeInviteModal);
+  inviteModal.addEventListener('close', () => {
+    document.documentElement.classList.remove('modal-open');
+    document.body.classList.remove('modal-open');
+  });
+  inviteModal.addEventListener('click', (event) => {
+    if (event.target === inviteModal) closeInviteModal();
+  });
+
+  inviteRequestForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const submitButton = inviteRequestForm.querySelector('button[type="submit"]');
+    const statusMessage = inviteRequestForm.querySelector('#invite-status');
+    const translations = i18n[currentLang] || i18n.es;
+    const setStatus = (key) => {
+      statusMessage.textContent = translations[key];
+      statusMessage.hidden = false;
+    };
+    const formData = new FormData(inviteRequestForm);
+    const payload = Object.fromEntries(formData.entries());
+    payload._replyto = formData.get('email');
+    payload.event = inviteRequestForm.elements.event.selectedOptions[0].textContent;
+
+    submitButton.disabled = true;
+    setStatus('invite.sending');
+
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/40f55ca369ad13a4e9ce4cbe552e4ba7', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify(payload)
+      });
+      const result = await response.json();
+      if (!response.ok || ![true, 'true'].includes(result.success)) throw new Error('Form submission failed');
+
+      inviteRequestForm.reset();
+      setStatus('invite.success');
+    } catch (error) {
+      setStatus('invite.error');
+    } finally {
+      submitButton.disabled = false;
+    }
+  });
+}
+
 const designerImageModal = document.getElementById('designer-image-modal');
 if (designerImageModal instanceof HTMLDialogElement) {
   const modalImage = designerImageModal.querySelector('.designer-image-modal-photo');
@@ -100,7 +161,7 @@ const guestsNextButton = document.querySelector('.guests-carousel-button-next');
 
 if (guestsTrack && guestsPreviousButton && guestsNextButton) {
   const scrollGuests = (direction) => {
-    guestsTrack.scrollBy({ left: direction * guestsTrack.clientWidth * 0.8, behavior: 'smooth' });
+    guestsTrack.scrollBy({ left: direction * guestsTrack.clientWidth * 10, behavior: 'smooth' });
   };
 
   guestsPreviousButton.addEventListener('click', () => scrollGuests(-1));
