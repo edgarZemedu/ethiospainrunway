@@ -92,13 +92,27 @@ if (inviteModal instanceof HTMLDialogElement && inviteRequestButton && inviteReq
         },
         body: JSON.stringify(payload)
       });
-      const result = await response.json();
-      if (!response.ok || ![true, 'true'].includes(result.success)) throw new Error('Form submission failed');
+      if (!response.ok) {
+        setStatus('invite.error');
+        return;
+      }
+
+      let result = null;
+      try {
+        result = await response.json();
+      } catch (error) {
+        setStatus('invite.unconfirmed');
+        return;
+      }
+      if (result?.success === false || result?.success === 'false') {
+        setStatus('invite.error');
+        return;
+      }
 
       inviteRequestForm.reset();
       setStatus('invite.success');
     } catch (error) {
-      setStatus('invite.error');
+      setStatus('invite.unconfirmed');
     } finally {
       submitButton.disabled = false;
     }
