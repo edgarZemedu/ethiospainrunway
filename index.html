@@ -322,16 +322,12 @@
 
   <!-- GASTRONOMY -->
   <section id="gastronomy">
+    <div class="gastro-background" aria-hidden="true">
+      <video class="gastro-video" autoplay muted loop playsinline preload="metadata">
+        <source src="assets/Videos/3967245-uhd_4096_2160_24fps.mp4" type="video/mp4" />
+      </video>
+    </div>
     <div class="container">
-      <div class="gastro-layout">
-      <div class="gastro-images">
-        <div class="gastro-img">
-          <img src="assets/gastronomia/enejera3.jpg" alt="Gastronomía etíope" />
-        </div>
-        <div class="gastro-img">
-          <img src="assets/gastronomia/cafe.jpg" alt="Café etíope" />
-        </div>
-      </div>
       <div class="gastro-content">
         <p class="section-tag gastro-section-tag" data-i18n="gastro.tag">Gastronomía</p>
         <h2 class="section-title light reveal" data-i18n="gastro.title">Una fusión<br><em>de sabores</em></h2>
@@ -518,7 +514,7 @@
   <!-- CONTACT / CTA -->
   <section id="contact">
     <div class="container">
-      <a href="mailto:mitiku.marketing@gmail.com" class="btn-primary" data-i18n="cta.btn1">Solicitar Invitación</a>
+      <button class="btn-primary" id="invite-request-open" type="button" aria-haspopup="dialog" aria-controls="invite-modal" data-i18n="cta.btn1">Solicitar Invitación</button>
       <div class="contact-info">
         <div class="contact-item">
           <span class="contact-item-label" data-i18n="cta.label1">Contacto</span>
@@ -526,11 +522,57 @@
         </div>
         <div class="contact-item">
           <span class="contact-item-label" data-i18n="cta.label2">Email</span>
-          <span class="contact-item-value">press.ethiospain@gmail.com</span>
+          <span class="contact-item-value">office@ethiospainrunway.com/span>
         </div>
       </div>
     </div>
   </section>
+
+  <dialog id="invite-modal" aria-labelledby="invite-modal-title">
+    <button class="invite-modal-close" type="button" aria-label="Cerrar formulario">&#215;</button>
+    <div class="invite-modal-content">
+      <p class="section-tag" data-i18n="invite.tag">Solicitud de invitación</p>
+      <h2 class="section-title light" id="invite-modal-title" data-i18n="invite.title">Cuestionario de solicitud</h2>
+      <p class="invite-intro" data-i18n="invite.intro">Déjanos tus datos y cuéntanos qué jornada te interesa.</p>
+      <form id="invite-request-form" class="invite-form" action="https://formsubmit.co/40f55ca369ad13a4e9ce4cbe552e4ba7" method="POST">
+        <input type="hidden" name="_subject" value="Solicitud de invitación | Ethio-Spain Runway" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" hidden />
+        <label>
+          <span data-i18n="invite.name">Nombre completo</span>
+          <input name="name" autocomplete="name" required />
+        </label>
+        <label>
+          <span data-i18n="invite.email">Correo electrónico</span>
+          <input name="email" type="email" autocomplete="email" required />
+        </label>
+        <label>
+          <span data-i18n="invite.phone">Teléfono</span>
+          <input name="phone" type="tel" autocomplete="tel" />
+        </label>
+        <label>
+          <span data-i18n="invite.organization">Organización o profesión</span>
+          <input name="organization" autocomplete="organization" />
+        </label>
+        <label class="invite-form-wide">
+          <span data-i18n="invite.event">Jornada de interés</span>
+          <select name="event" required>
+            <option value="" data-i18n="invite.event.placeholder">Selecciona una jornada</option>
+            <option value="Opening Cocktail" data-i18n="invite.event.day1">Cocktail inaugural</option>
+            <option value="Intercultural Gala" data-i18n="invite.event.day2">Gala intercultural</option>
+            <option value="Guided Tours" data-i18n="invite.event.day3">Visitas guiadas</option>
+            <option value="All days" data-i18n="invite.event.all">Todas las jornadas</option>
+          </select>
+        </label>
+        <label class="invite-form-wide">
+          <span data-i18n="invite.motivation">¿Por qué te gustaría asistir?</span>
+          <textarea name="motivation" rows="3" required></textarea>
+        </label>
+        <p class="invite-status invite-form-wide" id="invite-status" role="status" aria-live="polite" hidden></p>
+        <button class="btn-primary invite-submit invite-form-wide" type="submit" data-i18n="invite.submit">Enviar solicitud</button>
+      </form>
+    </div>
+  </dialog>
 
   <!-- FOOTER -->
   <footer>
